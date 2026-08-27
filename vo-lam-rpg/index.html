@@ -40,7 +40,7 @@
       <button id="soundBtn" title="Âm thanh">🔊</button>
     </nav>
 
-    <div id="interactionHint" class="glass hidden"><span id="interactionText">Nhấn F để tương tác</span></div>
+    <button id="interactionHint" class="glass hidden" onclick="window.dispatchEvent(new KeyboardEvent('keydown',{key:'f'}));window.dispatchEvent(new KeyboardEvent('keyup',{key:'f'}))"><span id="interactionText">F / Chạm để tương tác</span></button>
 
     <div id="mobileControls">
       <div id="joystick" class="joystick"><div id="joystickKnob"></div></div>
