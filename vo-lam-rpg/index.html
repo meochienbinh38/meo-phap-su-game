@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Phong Vân Giang Hồ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" width="1280" height="720" aria-label="Phong Vân Giang Hồ"></canvas>
+
+    <section id="hud" class="glass">
+      <div class="portrait">俠</div>
+      <div class="hud-main">
+        <div class="name-row"><strong id="heroName">Lữ Khách</strong><span id="levelText">Lv.1</span><span id="zoneText">Thanh Vân Trấn</span></div>
+        <div class="bar hp"><i id="hpBar"></i><span id="hpText">100/100</span></div>
+        <div class="bar mp"><i id="mpBar"></i><span id="mpText">60/60</span></div>
+        <div class="bar exp"><i id="expBar"></i><span id="expText">0/100 EXP</span></div>
+      </div>
+      <div class="currency"><span>🪙 <b id="goldText">0</b></span><span>🔷 <b id="stoneText">0</b></span></div>
+    </section>
+
+    <section id="questHud" class="glass">
+      <strong>Nhiệm vụ</strong>
+      <div id="questTitle">Khai môn nhập thế</div>
+      <small id="questProgress">Hãy tới gặp Trưởng Lão trong trấn.</small>
+    </section>
+
+    <div id="toast" aria-live="polite"></div>
+    <div id="floatingTextLayer"></div>
+
+    <nav id="topActions" class="glass">
+      <button data-panel="character">Nhân vật</button>
+      <button data-panel="inventory">Túi đồ</button>
+      <button data-panel="skills">Kỹ năng</button>
+      <button data-panel="enhance">Cường hóa</button>
+      <button id="saveBtn">Lưu</button>
+      <button id="soundBtn" title="Âm thanh">🔊</button>
+    </nav>
+
+    <button id="interactionHint" class="glass hidden" onclick="window.dispatchEvent(new KeyboardEvent('keydown',{key:'f'}));window.dispatchEvent(new KeyboardEvent('keyup',{key:'f'}))"><span id="interactionText">F / Chạm để tương tác</span></button>
+
+    <div id="mobileControls">
+      <div id="joystick" class="joystick"><div id="joystickKnob"></div></div>
+      <div class="action-cluster">
+        <button class="skill-btn potion" data-action="potion"><span>🧪</span><small id="potionCount">0</small></button>
+        <button class="skill-btn s3" data-action="skill3"><span>3</span><small>Hộ Thể</small></button>
+        <button class="skill-btn s2" data-action="skill2"><span>2</span><small>Ảnh Bộ</small></button>
+        <button class="skill-btn s1" data-action="skill1"><span>1</span><small>Kiếm Khí</small></button>
+        <button class="skill-btn attack" data-action="attack"><span>⚔</span><small>Đánh</small></button>
+      </div>
+    </div>
+
+    <section id="startScreen" class="screen active">
+      <div class="hero-card glass">
+        <div class="brand">PHONG VÂN GIANG HỒ</div>
+        <h1>Một mình nhập thế, một kiếm thành danh</h1>
+        <p>RPG võ hiệp chơi trực tiếp trên trình duyệt. Có lên cấp, trang bị, kỹ năng, cường hóa, nhiệm vụ và boss.</p>
+        <label>Tên nhân vật<input id="nameInput" maxlength="16" value="Lữ Khách" /></label>
+        <div class="class-grid">
+          <button class="class-card selected" data-class="kiem"><b>Kiếm Khách</b><span>Cân bằng · chí mạng</span></button>
+          <button class="class-card" data-class="quyen"><b>Quyền Sư</b><span>Máu cao · cận chiến</span></button>
+          <button class="class-card" data-class="linh"><b>Linh Sư</b><span>Nội lực cao · kỹ năng</span></button>
+        </div>
+        <div class="start-actions">
+          <button id="newGameBtn" class="primary">Bắt đầu hành tẩu</button>
+          <button id="continueBtn">Tiếp tục</button>
+        </div>
+        <small>PC: WASD/←↑→↓ di chuyển · Space đánh · 1/2/3 kỹ năng · Q dùng thuốc · F tương tác.</small>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen">
+      <div class="hero-card glass compact">
+        <h2>Trọng thương</h2>
+        <p>Bạn đã kiệt lực. Không mất trang bị, chỉ mất 10% vàng.</p>
+        <button id="respawnBtn" class="primary">Hồi sinh tại Thanh Vân Trấn</button>
+      </div>
+    </section>
+
+    <div id="panelBackdrop" class="hidden"></div>
+    <aside id="panel" class="panel hidden" aria-modal="true">
+      <header><h2 id="panelTitle">Túi đồ</h2><button id="panelClose">×</button></header>
+      <div id="panelContent"></div>
+    </aside>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
